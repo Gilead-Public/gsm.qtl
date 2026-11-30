@@ -75,7 +75,7 @@ Each specification includes the following components:
 
 ### Session Information
 
-**R version 4.6.1 (2026-06-24)**
+**R version 4.6.2 (2026-10-29)**
 
 **Platform:** x86_64-pc-linux-gnu
 
@@ -89,31 +89,31 @@ Each specification includes the following components:
 
 **other attached packages:** *gsm.qtl(v.1.4.0)*, *testthat(v.3.3.2)*,
 *stringr(v.1.6.0)*, *gh(v.1.6.1)*, *pander(v.0.6.6)*, *purrr(v.1.2.2)*,
-*dplyr(v.1.2.1)*, *knitr(v.1.52)*, *gt(v.1.3.0)* and
-*gsm.core(v.1.3.1.9000)*
+*dplyr(v.1.2.1)*, *knitr(v.1.52)*, *gt(v.1.4.0)* and
+*gsm.core(v.1.3.2.9000)*
 
 **loaded via a namespace (and not attached):** *gtable(v.0.3.6)*,
-*xfun(v.0.61)*, *bslib(v.0.12.0)*, *ggplot2(v.4.0.3)*,
+*xfun(v.0.62)*, *bslib(v.0.12.0)*, *ggplot2(v.4.0.4)*,
 *htmlwidgets(v.1.6.4)*, *devtools(v.2.5.2)*, *vctrs(v.0.7.3)*,
-*tools(v.4.6.1)*, *generics(v.0.1.4)*, *tibble(v.3.3.1)*,
+*tools(v.4.6.2)*, *generics(v.0.1.4)*, *tibble(v.3.3.1)*,
 *pkgconfig(v.2.0.3)*, *data.table(v.1.18.6.1)*, *RColorBrewer(v.1.1-3)*,
-*S7(v.0.2.2)*, *desc(v.1.4.3)*, *lifecycle(v.1.0.5)*,
-*compiler(v.4.6.1)*, *farver(v.2.1.2)*, *textshaping(v.1.0.5)*,
+*S7(v.1.0.0)*, *desc(v.1.4.3)*, *lifecycle(v.1.0.5)*,
+*compiler(v.4.6.2)*, *farver(v.2.1.2)*, *textshaping(v.1.1.0)*,
 *brio(v.1.1.5)*, *htmltools(v.0.5.9)*, *usethis(v.3.2.2)*,
-*sass(v.0.4.10)*, *yaml(v.2.3.12)*, *plotly(v.4.12.1)*,
-*gsm.vizr(v.0.1.0)*, *pillar(v.1.11.1)*, *pkgdown(v.2.2.1)*,
+*sass(v.0.5.0)*, *yaml(v.2.3.12)*, *plotly(v.4.12.1)*,
+*gsm.vizr(v.0.1.0.9000)*, *pillar(v.1.11.1)*, *pkgdown(v.2.2.1)*,
 *jquerylib(v.0.1.4)*, *tidyr(v.1.3.2)*, *ellipsis(v.0.3.3)*,
 *cachem(v.1.1.0)*, *sessioninfo(v.1.2.4)*, *tidyselect(v.1.2.1)*,
-*digest(v.0.6.39)*, *stringi(v.1.8.9)*, *duckdb(v.1.5.6)*,
+*digest(v.0.6.39)*, *stringi(v.1.8.9)*, *duckdb(v.2.0.1)*,
 *forcats(v.1.0.1)*, *rprojroot(v.2.1.1)*, *fastmap(v.1.2.0)*,
-*grid(v.4.6.1)*, *here(v.1.0.2)*, *cli(v.3.6.6)*, *magrittr(v.2.0.5)*,
+*grid(v.4.6.2)*, *here(v.1.0.2)*, *cli(v.3.6.6)*, *magrittr(v.2.0.5)*,
 *pkgbuild(v.1.4.8)*, *withr(v.3.0.3)*, *waldo(v.0.6.2)*,
 *scales(v.1.4.0)*, *rmarkdown(v.2.32)*, *httr(v.1.4.9)*,
-*otel(v.0.2.0)*, *ragg(v.1.5.2)*, *memoise(v.2.0.1)*,
+*otel(v.0.3.0)*, *ragg(v.1.5.2)*, *memoise(v.2.0.1)*,
 *evaluate(v.1.0.5)*, *viridisLite(v.0.4.3)*, *rlang(v.1.3.0)*,
-*Rcpp(v.1.1.2)*, *DBI(v.1.3.0)*, *glue(v.1.8.1)*, *workr(v.1.1.0)*,
+*Rcpp(v.1.1.2)*, *DBI(v.1.3.0)*, *glue(v.1.8.1)*, *workr(v.1.1.1)*,
 *xml2(v.1.6.0)*, *pkgload(v.1.5.3)*, *rstudioapi(v.0.19.0)*,
-*jsonlite(v.2.0.0)*, *R6(v.2.6.1)*, *systemfonts(v.1.3.2)* and
+*jsonlite(v.2.0.0)*, *R6(v.2.6.1)*, *systemfonts(v.1.3.4)* and
 *fs(v.2.1.0)*
 
 ## Pull Request History
@@ -135,6 +135,16 @@ Guidelines](https://gilead-public.github.io/gsm.core/articles/ContributorGuideli
 
 Below, the most recent 10 PRs into gsm.qtl are displayed. [See all Pull
 Requests here.](https://github.com/Gilead-Public/gsm.qtl/pulls)
+
+#### Pull Request 146: Require explicit Flag metadata in QTL metric workflows
+
+Merging copilot/issue-145-explicit-flag into dev
+
+<https://github.com/Gilead-Public/gsm.qtl/pull/146>
+
+| Requester |   Date Requested    |  Reviewers   | Review Status |
+|:---------:|:-------------------:|:------------:|:-------------:|
+| samussiah | 2026-11-12 14:57:49 | lauramaxwell |   APPROVED    |
 
 #### Pull Request 144: Use dev versions
 
@@ -225,13 +235,3 @@ Merging main into dev
 |  Requester   |   Date Requested    |   Reviewers    | Review Status |
 |:------------:|:-------------------:|:--------------:|:-------------:|
 | lauramaxwell | 2026-07-17 19:14:00 | jharmon-gilead |   APPROVED    |
-
-#### Pull Request 123: Release candidate v1.3.0
-
-Merging rc-v1.3.0 into main
-
-<https://github.com/Gilead-Public/gsm.qtl/pull/123>
-
-|  Requester   |   Date Requested    |       Reviewers        | Review Status |
-|:------------:|:-------------------:|:----------------------:|:-------------:|
-| lauramaxwell | 2026-07-08 16:55:26 | jharmon-gilead zdz2101 |   APPROVED    |

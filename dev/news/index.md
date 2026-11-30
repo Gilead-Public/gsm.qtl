@@ -41,6 +41,11 @@
 
 #### Other Updates:
 
+- QTL metric workflows now explicitly declare their possible `Flag`
+  values (`"0,1,2"`).
+- [`Analyze_OneSideProp()`](https://gilead-public.github.io/gsm.qtl/dev/reference/Analyze_OneSideProp.md)
+  now rejects negative `nNumDeviations`; zero remains valid and produces
+  only flags 0 and 2.
 - Added `gsm.vizr` as a package dependency.
 - Removed the unused `Widget_BarChartQTL` widget and its
   `barChartQTL.js` shim.
@@ -58,10 +63,10 @@
 #### Key Enhancements:
 
 - QTL workflows now run on the new `workr` engine. Workflow helpers
-  ([`MakeWorkflowList()`](https://gilead-biostats.github.io/gsm.core/reference/MakeWorkflowList.html),
-  [`RunWorkflows()`](https://gilead-biostats.github.io/gsm.core/reference/RunWorkflows.html),
+  ([`MakeWorkflowList()`](https://gilead-public.github.io/gsm.core/reference/MakeWorkflowList.html),
+  [`RunWorkflows()`](https://gilead-public.github.io/gsm.core/reference/RunWorkflows.html),
   and
-  [`RunQuery()`](https://gilead-biostats.github.io/gsm.core/reference/RunQuery.html))
+  [`RunQuery()`](https://gilead-public.github.io/gsm.core/reference/RunQuery.html))
   are now provided by `workr` instead of `gsm.core`, and the bundled
   QTL, metric, and reporting workflows have been updated to match. If
   you run these workflows in your own pipelines, update your calls to

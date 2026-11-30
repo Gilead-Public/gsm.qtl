@@ -4,7 +4,7 @@ pkgdown_sha: ~
 articles:
   IntroQTL: IntroQTL.html
   articles/Qualification: Qualification.html
-last_built: 2026-10-13T20:13Z
+last_built: 2026-11-30T16:27Z
 urls:
   reference: https://gilead-public.github.io/gsm.qtl/reference
   article: https://gilead-public.github.io/gsm.qtl/articles
