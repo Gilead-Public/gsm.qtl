@@ -5,7 +5,7 @@ template:
 
 navbar:
   structure:
-    left: [articles, reference, news, examples]
+    left: [intro, articles, reference, examples, ecosystem, news]
     right: [search, github]
   components:
     Reports:
@@ -13,3 +13,57 @@ navbar:
       menu:
         - text: QTL Report
           href: examples/Example_QTL.html
+    ecosystem:
+      text: Ecosystem
+      menu:
+      - text: gsm.core
+        href: https://gilead-public.github.io/gsm.core/
+      - text: gsm.mapping
+        href: https://gilead-public.github.io/gsm.mapping/
+      - text: gsm.kri
+        href: https://gilead-public.github.io/gsm.kri/
+      - text: gsm.qtl
+        href: https://gilead-public.github.io/gsm.qtl/
+      - text: gsm.reporting
+        href: https://gilead-public.github.io/gsm.reporting/
+      - text: gsm.vizr
+        href: https://gilead-public.github.io/gsm.vizr/
+      - text: gsm.datasim
+        href: https://gilead-public.github.io/gsm.datasim/
+
+articles:
+- title: Articles
+  navbar: ~
+  contents:
+  - gsm.qtl
+  - IntroQTL
+  - articles/Qualification
+
+reference:
+- title: Analysis
+  contents:
+  - Analyze_OneSideProp
+  - ResultsProcessor
+- title: Report
+  contents:
+  - Report_QTL
+  - QTL_Overview
+  - QTL_lineplot
+  - QTL_lineplot_v2
+- title: Eligibility (qtl0001) charts and listings
+  contents:
+  - Eligibility_Overview
+  - eligibility_groupBar
+  - eligibility_sourceBar
+  - criteria_groupBar
+  - eligibility_listing
+- title: Discontinuation (qtl0002) charts
+  contents:
+  - discontinuation_groupBar
+  - discontinuation_reasonBar
+  - discontinuation_map_reasons
+  - reasons_groupBar
+- title: Utilities
+  contents:
+  - calc_fig_size
+  - scrollable_gt

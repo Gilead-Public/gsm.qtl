@@ -1,0 +1,165 @@
+---
+title: "Get started with gsm.qtl"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Get started with gsm.qtl}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  message = FALSE,
+  warning = FALSE,
+  # gsm.core sample data is downloaded on first use; it is NULL if unavailable.
+  eval = !is.null(suppressWarnings(gsm.core::lSource))
+)
+```
+
+gsm.qtl monitors **Quality Tolerance Limits** (QTLs): study-level metrics,
+such as the proportion of ineligible participants, that are compared with a
+pre-specified expected rate. It contains:
+
+- **Metric workflows** in `inst/workflow/2_metrics/`: `qtl0001` (inclusion/exclusion
+  violations) and `qtl0002` (study discontinuation).
+- **`Analyze_OneSideProp()`**, which scores and flags a study against its QTL.
+- **Charts, tables and `Report_QTL()`** for the QTL report.
+
+This page walks through a QTL from mapped data to the report, using the
+simulated data in gsm.core. The [QTL method](IntroQTL.html) article explains
+the statistics.
+
+```{r setup}
+library(gsm.qtl)
+```
+
+## 1. Run the QTL workflows
+
+The QTL workflows read mapped data from gsm.mapping: `qtl0001` uses
+`Mapped_EXCLUSION` (which the `EXCLUSION` mapping builds from the `IE`,
+`ENROLL` and `PD` mappings), and `qtl0002` uses `Mapped_SUBJ` and
+`Mapped_STUDCOMP`.
+
+```{r mapping}
+lMappings <- workr::MakeWorkflowList(
+  strNames = c("SUBJ", "ENROLL", "STUDCOMP", "IE", "PD", "EXCLUSION"),
+  strPath = "workflow/1_mappings",
+  strPackage = "gsm.mapping",
+  bExact = TRUE
+)
+lRaw <- gsm.mapping::Ingest(gsm.core::lSource, gsm.mapping::CombineSpecs(lMappings))
+lMapped <- workr::RunWorkflows(lMappings, lRaw)
+
+lQTLs <- workr::MakeWorkflowList(
+  strPath = "workflow/2_metrics",
+  strPackage = "gsm.qtl"
+)
+lAnalyzed <- workr::RunWorkflows(lQTLs, lMapped)
+
+lAnalyzed$Analysis_qtl0001$Analysis_Summary
+lAnalyzed$Analysis_qtl0002$Analysis_Summary
+```
+
+Each QTL returns one row for the study. The expected rate and the allowed
+deviation come from the workflow's `meta`:
+
+```{r meta}
+str(lQTLs$qtl0001$meta[c("Metric", "nPropRate", "nNumDeviations")])
+```
+
+## 2. How a study is flagged
+
+`Analyze_OneSideProp()` compares the study's proportion with the expected rate
+`nPropRate` ($p_0$) and an upper limit
+$p_0 + z\sqrt{p_0(1-p_0)/n}$, where $z$ is `nNumDeviations` and $n$ the
+denominator:
+
+| `Flag` | Meaning |
+|---|---|
+| `2` | The proportion is at or above the upper limit: a QTL excursion. |
+| `1` | The proportion is at or above $p_0$ but below the upper limit. |
+| `0` | The proportion is below $p_0$. |
+
+For a study of 200 participants with $p_0 = 0.03$ and $z = 3$, the upper limit
+is about 6.6%:
+
+```{r onesideprop}
+fnStudy <- function(nNumerator) {
+  data.frame(
+    GroupID = "Study A",
+    GroupLevel = "Study",
+    Numerator = nNumerator,
+    Denominator = 200,
+    Metric = nNumerator / 200
+  )
+}
+Analyze_OneSideProp(fnStudy(4), nPropRate = 0.03, nNumDeviations = 3)
+Analyze_OneSideProp(fnStudy(8), nPropRate = 0.03, nNumDeviations = 3)
+Analyze_OneSideProp(fnStudy(14), nPropRate = 0.03, nNumDeviations = 3)
+```
+
+`Score` is the z-score of the proportion against $p_0$. The workflows call
+`Analyze_OneSideProp()` with one row, the study; with several rows, the limit
+uses their total denominator.
+
+## 3. Chart a QTL over time
+
+The QTL charts and report read the gsm.reporting tables, stacked across
+snapshots. gsm.core ships study-level sample tables. `ResultsProcessor()` adds
+the upper limit (`Upper_funnel`) and the expected rate (`Flatline`) to each
+result, so the charts can draw them:
+
+```{r process}
+dfResults <- ResultsProcessor(
+  dfResults = gsm.core::reportingResults_study,
+  dfMetrics = gsm.core::reportingMetrics_study
+)
+
+dfQTL0001 <- dfResults[dfResults$MetricID == "Analysis_qtl0001", ]
+QTL_Overview(
+  dfQTL0001,
+  dSnapshot = max(dfQTL0001$SnapshotDate),
+  strNum = "Participants with an eligibility violation",
+  strDenom = "Participants enrolled",
+  strQTL = "Eligibility violation rate"
+)
+```
+
+```{r lineplot}
+QTL_lineplot_v2(dfQTL0001, strQTL = "Eligibility violation rate")
+```
+
+## 4. Build the report
+
+`Report_QTL()` renders one section per QTL, with the overview table, the line
+plot, bar charts by country and site, and participant listings. The listings
+are the numerator and denominator participants for each QTL:
+
+```{r report, eval = FALSE}
+dfExclusion <- lMapped$Mapped_EXCLUSION
+dfDisc <- dplyr::left_join(
+  lMapped$Mapped_SUBJ,
+  lMapped$Mapped_STUDCOMP,
+  by = c("studyid", "subjid")
+)
+dfDisc$compreas[is.na(dfDisc$compreas)] <- "Completed/Ongoing"
+
+Report_QTL(
+  dfResults = gsm.core::reportingResults_study,
+  dfMetrics = gsm.core::reportingMetrics_study,
+  dfGroups = gsm.core::reportingGroups,
+  lListings = list(
+    qtl0001 = dfExclusion,
+    qtl0001_num = dfExclusion[dfExclusion$Source != "Neither", ],
+    qtl0002 = dfDisc,
+    qtl0002_num = dfDisc[dfDisc$compreas != "Completed/Ongoing", ]
+  ),
+  strOutputFile = "qtl_report.html"
+)
+```
+
+The **Examples** menu shows the rendered report. In a full pipeline, the
+`report_qtl` workflow in `inst/workflow/4_modules/` builds these listings and
+renders the report.
