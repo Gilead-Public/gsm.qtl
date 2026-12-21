@@ -50,10 +50,10 @@ Suggests:
 VignetteBuilder: 
     knitr
 Remotes:
-    gsm.core=Gilead-Public/gsm.core@dev,
-    gsm.vizr=Gilead-Public/gsm.vizr@dev,
+    gsm.core=Gilead-Public/gsm.core@main,
+    gsm.vizr=Gilead-Public/gsm.vizr@main,
     workr=Gilead-Public/workr@main,
-    qcthat=Gilead-Public/qcthat@dev
+    qcthat=Gilead-Public/qcthat@main
 Config/Needs/website: DT, here, pkgdown, devtools
 Config/roxygen2/version: 8.0.0
 Config/testthat/edition: 3
