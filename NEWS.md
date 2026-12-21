@@ -1,3 +1,13 @@
+# gsm.qtl v1.4.1
+
+### Bug Fixes:
+
+- `Analyze_OneSideProp()` now rejects negative `nNumDeviations`; zero remains valid and produces only flags 0 and 2.
+
+### Other Updates:
+
+- QTL metric workflows now explicitly declare their possible `Flag` values (`"0,1,2"`).
+
 # gsm.qtl v1.4.0
 
 ### Key Enhancements:
@@ -23,8 +33,6 @@
 
 ### Other Updates:
 
-- QTL metric workflows now explicitly declare their possible `Flag` values (`"0,1,2"`).
-- `Analyze_OneSideProp()` now rejects negative `nNumDeviations`; zero remains valid and produces only flags 0 and 2.
 - Added `gsm.vizr` as a package dependency.
 - Removed the unused `Widget_BarChartQTL` widget and its `barChartQTL.js` shim.
 - `QTL_lineplot()` still renders with `plotly`, so `plotly` and `ggplot2` remain dependencies
